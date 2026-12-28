@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ken Lee in Singapore builds small workflow tools and tests customer journeys. Explore three synthetic examples and get in touch about a pilot.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Ken Lee Studio · Workflow automation and web testing in Singapore</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f6ef;--ink:#152d28;--dim:#455b54;--orange:#ff633d;--rule:#bec9c0;--blue:#233fd6;--mono:600 .73rem/1.5 ui-monospace,'SFMono-Regular',Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.06rem/1.54 'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.26em}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+main,header,footer{width:min(90%,76rem);margin:auto}
+header,nav,.sign,.action,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:1.35rem 0;border-bottom:1px solid var(--rule)}
+.sign{gap:.55rem;font-size:1.28rem;letter-spacing:-.05em;font-weight:730}
+.sign svg{width:2.15rem;height:2.15rem}
+nav{gap:clamp(1rem,3vw,2.7rem);font-size:.93rem;font-weight:550}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+small,.eyebrow,.stamp,.tabs,.receipt,.num{font:var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:.6rem;margin:0 0 1.2rem}
+.eyebrow:before{content:'';background:var(--orange);width:.65rem;height:.65rem;border-radius:50%}
+.hero,.pair{display:grid;grid-template-columns:1fr 1fr;gap:5.5%;align-items:center}
+.hero{padding:clamp(3rem,6vw,6.4rem) 0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:550;letter-spacing:-.065em;line-height:1.01;text-wrap:balance}
+h1{font-size:clamp(3.75rem,6.4vw,5.95rem);margin-bottom:1.5rem}
+em{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.06em}
+p{max-width:43ch;color:var(--dim)}
+.intro p{font-size:clamp(1.05rem,1.42vw,1.27rem);max-width:38ch}
+.action{justify-content:start;flex-wrap:wrap;margin-top:2rem;gap:1.2rem}
+.button{display:inline-flex;align-items:center;justify-content:space-between;gap:1.5rem;background:var(--ink);color:white;text-decoration:none;border-radius:.3rem;padding:.92rem 1.28rem;font-size:1rem;font-weight:600}
+.button:hover{background:var(--blue)}
+small{letter-spacing:.04em;color:var(--dim)}
+figure{margin:0;min-width:0}
+.lab{background-color:var(--blue);background-image:radial-gradient(#ffffff40 .9px,transparent 1.1px);background-size:17px 17px;position:relative;padding:1.5rem;color:white;border-radius:.65rem;isolation:isolate}
+.lab figcaption{font:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.lab figcaption span:last-child{font-size:.64rem}
+.lab fieldset{display:flex;flex-direction:column;align-items:center;margin:0;border:0;min-width:0;padding:0}
+.slip{background:#fffef6;color:var(--ink);width:min(90%,22rem);padding:1.5rem 1.5rem 1.9rem;margin:2.65rem auto 2.8rem;position:relative;box-shadow:.55rem .65rem 0 #132c9a;transform:rotate(-4deg)}
+.slip:after{content:'';background:linear-gradient(135deg,#fffef6 6px,transparent 0) 0 0/16px 10px,linear-gradient(225deg,#fffef6 6px,transparent 0) 0 0/16px 10px;height:9px;position:absolute;inset:auto 0 -8px}
+.receipt{border-bottom:1px dashed #879b91;padding-bottom:.9rem}
+.stage{display:none;min-height:8.8rem;padding:1.25rem 0 .95rem}
+.stage strong{font-size:1.65rem;font-weight:600;letter-spacing:-.045em;line-height:1.1}
+.stage p{font-size:.97rem;margin-top:.55rem;line-height:1.4}
+.barcode{width:36%;height:2rem;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 7px,var(--ink) 7px 12px,transparent 12px 15px,var(--ink) 15px 16px,transparent 16px 20px)}
+.stamp{font-size:.87rem;letter-spacing:.03em;padding:.28rem .45rem;border:2px solid;transform:rotate(9deg);background:#ffc9af}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:.7rem;letter-spacing:.03em}
+.tabs label{display:block;cursor:pointer;border:1px solid #ffffff91;background:#1d36be;padding:.8rem .95rem;border-radius:2rem}
+.tabs label:hover{background:#12278c}
+input,.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#a:checked~.slip .one,#b:checked~.slip .two,#c:checked~.slip .three{display:block}
+#a:checked~.tabs [for=a],#b:checked~.tabs [for=b],#c:checked~.tabs [for=c]{color:var(--ink);background:white}
+#a:focus-visible~.tabs [for=a],#b:focus-visible~.tabs [for=b],#c:focus-visible~.tabs [for=c]{outline:3px solid #ffbd69;outline-offset:2px}
+.caption{color:#fff;max-width:none;text-align:center;font-size:.82rem;margin:.9rem 0 .1rem}
+section,footer{border-top:1px solid var(--rule);padding:3.5rem 0}
+h2{font-size:clamp(2.65rem,4.2vw,4rem)}
+h3{font-size:clamp(1.9rem,3vw,2.55rem);margin:1rem 0}
+.pair{align-items:start;gap:2.25rem;margin-top:2rem}
+.scene{height:18rem;border-radius:.55rem;overflow:hidden;display:grid;justify-items:center;align-items:start;background:#d6e9dc;margin-bottom:1.6rem;position:relative}
+.scene img{display:block;width:min(76%,18.8rem);height:auto;margin-top:2rem;border:5px solid var(--ink);border-radius:1.8rem;box-shadow:0 .5rem 2rem #123d2d28}
+.gold{background:#ffbc8d;align-items:center}
+.ticket{background:#fffdf1;transform:rotate(5deg);padding:1.6rem;color:#17473b;width:min(80%,18rem);box-shadow:.45rem .5rem #de784e}
+.ticket b{display:block;font:italic 3.6rem/1.1 Georgia,serif;letter-spacing:-.06em}
+article p{margin-bottom:1.15rem;max-width:47ch}
+article a{font-weight:600;font-size:1rem}
+#pilot .pair{margin:0;gap:3rem}
+#pilot p{margin-bottom:1.4rem}
+footer{padding:1.75rem 0;flex-wrap:wrap;font-size:.95rem}
+@media(max-width:960px){
+.hero{grid-template-columns:1fr;gap:2.6rem}
+h1{font-size:clamp(3rem,10vw,5rem)}.intro p{max-width:47ch}.action{margin-top:1.5rem}
+.lab{max-width:42rem;width:100%;justify-self:center}
+}
+@media(max-width:700px){
+.pair{grid-template-columns:1fr;gap:2.75rem}
+#pilot .pair{gap:1.3rem}section{padding:2.6rem 0}.scene{height:15rem}
+nav a:first-child{display:none}.sign{font-size:1.1rem}nav{font-size:.88rem}
+.lab{padding:1.05rem .65rem}.slip{padding:1.3rem 1.05rem 1.35rem;margin:2rem auto 2.2rem}
+.tabs label{padding:.65rem .62rem}.stage strong{font-size:1.45rem}
+.lab figcaption{font-size:.64rem;gap:.5rem}.stamp{font-size:.75rem}
+}
+@media(max-width:370px){nav a:nth-child(2){display:none}.tabs label{padding:.62rem .4rem}.tabs{font-size:.64rem}.lab figcaption{letter-spacing:0}.receipt{font-size:.65rem}.stage{min-height:10rem}.ticket{padding:1.1rem}.ticket b{font-size:3rem}}
+</style>
+</head>
+<body>
+<header><div class="sign"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff633d" d="M0 2h11v36H0zM14 19 26 2h14L26 20l14 18H26L14 22z"/></svg>Ken Lee Studio</div>
+<nav aria-label="Main"><a href="#work">Examples</a><a href="#pilot">Pricing</a><a href="mailto:jwleeken@gmail.com">Email Ken ↗</a></nav></header>
+<main>
+<div class="hero">
+<div class="intro"><div class="eyebrow">Singapore · AI-assisted development</div>
+<h1>Small tools for <em>busy teams.</em></h1>
+<p>I’m Ken. I turn enquiries into order sheets, test booking forms on small screens and check what happens when a customer taps twice.</p>
+<div class="action"><a class="button" href="mailto:jwleeken@gmail.com?subject=Workflow%20pilot">Discuss a pilot <span aria-hidden="true">↗</span></a><small>US$200–500 estimate</small></div>
+</div>
+<figure class="lab"><figcaption class="row"><span>01 / Print order</span><span>Synthetic demo</span></figcaption>
+<fieldset><legend class="sr">Explore the print order sequence</legend>
+<input type="radio" name="step" id="a" checked><input type="radio" name="step" id="b"><input type="radio" name="step" id="c">
+<div class="slip">
+<div class="receipt row"><span>Print queue</span><span>Order 001</span></div>
+<div aria-live="polite">
+<div class="stage one"><strong>Did it print?</strong><p>The printer took the order, but its reply timed out. The order goes on hold for review.</p></div>
+<div class="stage two"><strong>Same order, again.</strong><p>A second tap finds the existing order on hold. The queue skips a second request.</p></div>
+<div class="stage three"><strong>One match found.</strong><p>Job 204 matches the order. A reviewer can link the two and clear the hold.</p></div>
+</div>
+<div class="row"><div class="barcode" aria-hidden="true"></div><span class="stamp">1 request sent</span></div>
+</div>
+<div class="tabs"><label for="a">1 Timeout</label><label for="b">2 Retry</label><label for="c">3 Match</label></div>
+</fieldset>
+<p class="caption">Explore three steps in a single-session simulation.</p>
+</figure>
+</div>
+<section id="work"><div class="eyebrow">Studio examples · Synthetic data</div><h2>Two more ways I can help.</h2>
+<div class="pair"><article>
+<div class="scene"><img src="daybook.png" alt="Synthetic Daybook dashboard with the Record payment button visible at 360 pixels" width="360" height="850"></div>
+<small>02 / Daybook · Website testing</small><h3>Can you reach the button?</h3><p>I tested the payment form in Chrome at 360, 390 and 1,366 pixels. The button stayed fully visible at every width. I opened the form and cancelled it each time.</p>
+<a href="daybook.png">View the 360 px test screen ↗</a>
+</article><article>
+<div class="scene gold" aria-hidden="true"><div class="ticket"><div class="receipt">Finch Ledger / 08</div><b>$194.00</b><small>$200 paid − $6 fee</small></div></div>
+<small>03 / Finch Ledger · Product demo</small><h3>Where did the $6 go?</h3>
+<p>A fictional customer pays a $200 invoice. The deposit comes to $194. I built a three-step walkthrough showing the fee and keeping an open quote separate.</p>
+<a href="finch.html">See the payment walkthrough ↗</a>
+</article></div>
+</section>
+<section id="pilot"><div class="pair"><div><div class="eyebrow">Paid pilots · US$200–500 estimate</div><h2>Which step slows <em>you</em> down?</h2></div>
+<div><p>Tell me what comes in, what should come out and where your team needs to approve it. A made-up example is enough.</p>
+<p>We’ll agree on a scope and price first. A typical pilot covers one workflow, a working prototype or test report, and a walkthrough. I use Codex to help build and test with synthetic data.</p>
+<a class="button" href="mailto:jwleeken@gmail.com?subject=Studio%20enquiry">jwleeken@gmail.com <span aria-hidden="true">↗</span></a></div></div></section>
+</main><footer><span>Ken Lee Studio · Singapore</span><a href="#work">Back to examples ↑</a></footer>
+</body>
+</html>
